@@ -89,10 +89,29 @@ Re-reads the runbook file and re-runs IBM watsonx.ai rule extraction. Useful aft
 
 ---
 
+## IBM Bob session summaries
+
+IBM Bob was used as a collaborative coding partner throughout the entire build of this project — architecture design, backend development, prompt engineering, frontend, debugging, and documentation.
+
+Task session summary screenshots for each team member are located in [`docs/bob-sessions/`](docs/bob-sessions/).
+
+| Phase | What Bob contributed |
+|---|---|
+| Architecture | Clean AI/logic separation, `ruleExtractor.ts` isolation pattern |
+| Backend | All 9 TypeScript source files in `backend/src/` |
+| Prompt engineering | Structured JSON-only prompt for IBM watsonx.ai Granite |
+| Frontend | Full live dashboard — `app.js`, `index.html`, `style.css` |
+| Debugging | Metric name normalisation, consecutive-check counter edge cases |
+| Documentation | README, API reference, runbook structure |
+
+---
+
 ## Project structure
 
 ```
 .
+├── docs/
+│   └── bob-sessions/              # IBM Bob task session summary screenshots
 ├── runbook/
 │   └── deployment-runbook.md      # Plain-English monitoring rules
 └── backend/

@@ -1,0 +1,89 @@
+IBM Bob & watsonx.ai Usage Statement
+======================================
+Project: Deployment Rollback Advisor
+Team: yasminnaaman
+
+This document describes how IBM Bob (AI coding assistant) and IBM watsonx.ai
+were used as core tools throughout the development of this project.
+
+────────────────────────────────────────
+1. IBM BOB — CODING PARTNER
+────────────────────────────────────────
+
+IBM Bob was used as the primary collaborative coding partner for every phase
+of the project build. Bob did not just answer questions — it actively wrote,
+debugged, and documented the codebase alongside the team.
+
+Phase-by-phase breakdown:
+
+  Architecture Design
+  - Proposed the clean AI/logic boundary: separating watsonx.ai calls
+    (ruleExtractor.ts) from pure rule-evaluation logic (decisionEngine.ts).
+  - Designed the module structure: 9 focused TypeScript files, each with a
+    single responsibility.
+
+  Backend Development
+  - Authored all 9 TypeScript source files in backend/src/:
+      index.ts, api.ts, metrics.ts, degradation.ts, decisionEngine.ts,
+      trendAnalysis.ts, ruleExtractor.ts, ruleStore.ts, runbookLoader.ts
+  - Set up the Express server, monitoring loop, and CORS configuration.
+  - Implemented linear-regression trend analysis (trendAnalysis.ts) and
+    the consecutive-check counter for stable rollback decisions.
+
+  Prompt Engineering
+  - Crafted the structured JSON-only prompt for IBM watsonx.ai Granite 13B
+    that converts plain-English runbook rules into machine-evaluable JSON.
+  - Iterated on the prompt to eliminate hallucinated fields and ensure
+    consistent metric-name normalisation.
+
+  Frontend Development
+  - Built the full live dashboard: frontend/app.js, index.html, style.css.
+  - Implemented sample-data fallback so the UI works even without a backend.
+  - Added colour-coded metric cards, status badges, history table, and
+    prediction list.
+
+  Debugging
+  - Diagnosed metric name mismatch between the API response and the frontend
+    (errorRate vs error_rate).
+  - Fixed consecutive-check counter not resetting on /api/reset.
+  - Resolved API_BASE empty-string issue (same-origin assumption) for local
+    development where the frontend and backend run on different ports.
+
+  Documentation
+  - Wrote the full README.md including setup instructions, API reference,
+    project structure, and the IBM Bob session summary table.
+  - Created this usage statement and the docs/bob-sessions/README.md guide.
+
+────────────────────────────────────────
+2. IBM WATSONX.AI — RUNTIME AI ENGINE
+────────────────────────────────────────
+
+IBM watsonx.ai is embedded in the application as a runtime service, not just
+a development tool.
+
+  Model used:   ibm/granite-13b-instruct-v2
+  Endpoint:     https://us-south.ml.cloud.ibm.com/ml/v1/text/generation
+  Purpose:      Rule extraction from plain-English runbook at server startup
+
+  How it works:
+  1. On startup, backend/src/runbookLoader.ts reads runbook/deployment-runbook.md.
+  2. backend/src/ruleExtractor.ts sends the runbook text to watsonx.ai with a
+     structured prompt requesting JSON output.
+  3. The model returns a JSON array of rule objects:
+       { metric, operator, threshold, unit, action, severity }
+  4. These rules are stored in ruleStore.ts and evaluated every 5 seconds by
+     decisionEngine.ts against live simulated metrics.
+  5. The result (PROCEED / ESCALATE / ROLLBACK) is served via the REST API and
+     displayed on the frontend dashboard.
+
+  The application degrades gracefully — if watsonx.ai credentials are absent,
+  the server still runs with "No rules loaded" status.
+
+────────────────────────────────────────
+3. SUMMARY
+────────────────────────────────────────
+
+IBM Bob made it possible to build a complete, production-quality AI-powered
+backend service in a hackathon timeframe. watsonx.ai provides the live
+intelligence that turns a plain text operations runbook into actionable,
+real-time deployment decisions.

@@ -18,7 +18,7 @@
 /* ──────────────────────────────────────────────
    CONFIG
 ────────────────────────────────────────────── */
-const API_BASE          = '';          // Same-origin; adjust if backend runs elsewhere
+const API_BASE          = 'http://localhost:3000';  // Backend runs on port 3000
 const POLL_INTERVAL_MS  = 5000;        // Auto-refresh every 5 s when backend is live
 const HISTORY_MAX_ROWS  = 10;          // Maximum rows shown in history table
 
