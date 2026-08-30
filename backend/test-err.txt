@@ -1,0 +1,4 @@
+[startup] WARNING: IBM watsonx.ai rule extraction failed.
+[startup] Reason: IBM IAM token request failed: 400 Bad Request
+[startup] The server will run with no rules loaded.
+[startup] Call POST /api/reload-runbook once credentials are available.
