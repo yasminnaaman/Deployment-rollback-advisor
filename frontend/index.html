@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deployment Health &amp; Rollback Advisor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════ HEADER ══════════════════ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="header-icon">⬡</span>
+        <div>
+          <h1>Deployment Health &amp; Rollback Advisor</h1>
+          <p class="header-sub">Real-time monitoring, automated decision-making &amp; predictive rollback guidance</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="live-dot"></span>
+        <span id="last-updated">Connecting…</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════ MAIN ══════════════════ -->
+  <main class="container">
+
+    <!-- Backend status banner -->
+    <div id="backend-banner" class="banner banner-hidden"></div>
+
+    <!-- ── Row 1: Overall Status + Degradation Flag ── -->
+    <section class="row-status">
+      <div class="card card-status" id="status-card">
+        <p class="card-label">Overall Status</p>
+        <div class="status-badge" id="status-badge">—</div>
+        <p class="status-severity" id="status-severity"></p>
+      </div>
+      <div class="card card-degradation" id="degradation-card">
+        <p class="card-label">Degradation Mode</p>
+        <div class="degradation-indicator" id="degradation-indicator">
+          <span class="deg-dot" id="deg-dot"></span>
+          <span id="deg-label">Inactive</span>
+        </div>
+        <p class="card-hint">Use controls below to trigger or reset.</p>
+      </div>
+    </section>
+
+    <!-- ── Row 2: Metric Cards ── -->
+    <section class="row-metrics">
+      <div class="card card-metric" id="card-error-rate">
+        <p class="card-label">Error Rate</p>
+        <div class="metric-value" id="metric-error-rate">—</div>
+        <div class="metric-unit">%</div>
+        <div class="metric-bar-track"><div class="metric-bar" id="bar-error-rate"></div></div>
+      </div>
+      <div class="card card-metric" id="card-p99">
+        <p class="card-label">P99 Latency</p>
+        <div class="metric-value" id="metric-p99">—</div>
+        <div class="metric-unit">ms</div>
+        <div class="metric-bar-track"><div class="metric-bar" id="bar-p99"></div></div>
+      </div>
+      <div class="card card-metric" id="card-cpu">
+        <p class="card-label">CPU Saturation</p>
+        <div class="metric-value" id="metric-cpu">—</div>
+        <div class="metric-unit">%</div>
+        <div class="metric-bar-track"><div class="metric-bar" id="bar-cpu"></div></div>
+      </div>
+    </section>
+
+    <!-- ── Row 3: Decision Reasoning ── -->
+    <section class="row-two-col">
+      <div class="card card-reasoning">
+        <p class="card-label">Decision Reasoning</p>
+        <div class="reasoning-decision" id="reasoning-decision">—</div>
+        <div class="reasoning-severity" id="reasoning-severity"></div>
+        <p class="reasoning-reason" id="reasoning-reason">Waiting for backend data…</p>
+      </div>
+
+      <!-- ── Predictions ── -->
+      <div class="card card-predictions">
+        <p class="card-label">Predictions</p>
+        <ul class="prediction-list" id="prediction-list">
+          <li class="prediction-item prediction-placeholder">No predictions available yet.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── Row 4: Metric History ── -->
+    <section class="card card-history">
+      <p class="card-label">Recent Metric History</p>
+      <div class="table-scroll">
+        <table class="history-table" id="history-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Error Rate (%)</th>
+              <th>P99 Latency (ms)</th>
+              <th>CPU Saturation (%)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="history-body">
+            <tr><td colspan="5" class="table-empty">No history data yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── Row 5: Controls + Active Rules ── -->
+    <section class="row-two-col">
+      <div class="card card-controls">
+        <p class="card-label">Controls</p>
+        <div class="control-buttons">
+          <button class="btn btn-degrade" id="btn-degrade" onclick="triggerDegradation()">
+            ⚠ Trigger Degradation
+          </button>
+          <button class="btn btn-reset" id="btn-reset" onclick="triggerReset()">
+            ↺ Reset
+          </button>
+        </div>
+        <p class="card-hint" id="control-feedback"></p>
+      </div>
+
+      <div class="card card-rules">
+        <p class="card-label">Active Rules</p>
+        <ul class="rules-list" id="rules-list">
+          <li class="rule-item rule-placeholder">No rules loaded yet.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
